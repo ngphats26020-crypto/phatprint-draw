@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P-Art & Print — Thẻ Tích Điểm Đặc Quyền</title>
+  <style>
+    :root {
+      --cream: #FAF6F0;
+      --ink: #1E293B;
+      --ink-dark: #0F172A;
+      --terracotta: #C25E3B;
+      --terracotta-dark: #A94E2F;
+      --gold: #D4A359;
+      --border: #E5E0D8;
+      --muted: #64748B;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--cream);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    header {
+      background: rgba(255, 255, 255, 0.92);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .header-inner {
+      max-width: 1024px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--ink);
+      color: var(--gold);
+      font-family: Georgia, serif;
+      font-weight: bold;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand h1 {
+      font-family: Georgia, serif;
+      font-size: 20px;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .brand p {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: 10px;
+      padding: 9px 14px;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--white);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: #334155;
+    }
+
+    .btn-accent {
+      background: var(--terracotta);
+      color: var(--white);
+    }
+    .btn-accent:hover:not(:disabled) {
+      background: var(--terracotta-dark);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--ink);
+      border-color: #CBD5E1;
+    }
+    .btn-outline:hover:not(:disabled) {
+      background: #F1F5F9;
+    }
+
+    .btn-danger {
+      background: var(--white);
+      color: #DC2626;
+      border-color: #FECACA;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .btn-danger:hover {
+      background: #FEF2F2;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 11px 16px;
+    }
+
+    /* Layout */
+    main {
+      flex: 1;
+      max-width: 1024px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Banner */
+    .hero {
+      background: linear-gradient(135deg, var(--ink) 0%, var(--ink-dark) 100%);
+      color: var(--white);
+      border-radius: 18px;
+      padding: 28px 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(212, 163, 89, 0.2);
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .hero h2 {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      margin-bottom: 8px;
+    }
+
+    .hero p {
+      color: #CBD5E1;
+      font-size: 15px;
+      max-width: 640px;
+    }
+
+    .hero strong {
+      color: var(--gold);
+    }
+
+    /* Grid & Cards */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 720px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .hero h2 {
+        font-size: 22px;
+      }
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      margin-bottom: 20px;
+    }
+
+    .card h3 {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      margin-bottom: 4px;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* Form */
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="password"] {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #CBD5E1;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(194, 94, 59, 0.15);
+    }
+
+    /* Digital Card */
+    .card-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      letter-spacing: 0.5px;
+    }
+
+    .points-display {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .points-display span {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      margin-bottom: 18px;
+      background: #FFFBEB;
+      color: #92400E;
+      border: 1px solid #FDE68A;
+    }
+
+    .status-banner.ready {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #A7F3D0;
+    }
+
+    .stamps-grid {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 600px) {
+      .stamps-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .stamp {
+      aspect-ratio: 1 / 1;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      background: #F8F5F0;
+      color: #94A3B8;
+      border: 1.5px dashed #CBD5E1;
+    }
+
+    .stamp.filled {
+      background: linear-gradient(135deg, var(--terracotta), var(--gold));
+      color: var(--white);
+      border: none;
+      box-shadow: 0 3px 8px rgba(194, 94, 59, 0.35);
+    }
+
+    /* Admin */
+    .admin-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .table-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th {
+      text-align: left;
+      padding: 10px;
+      background: #F8FAFC;
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    td {
+      padding: 10px;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #FEF3C7;
+      color: #92400E;
+    }
+
+    .badge.ready {
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .nowrap { white-space: nowrap; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 24px;
+      width: 100%;
+      max-width: 380px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .error-text {
+      color: #DC2626;
+      font-size: 12px;
+      margin-top: 6px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--ink);
+      color: var(--white);
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      z-index: 60;
+    }
+    .toast.error {
+      background: #DC2626;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      font-size: 12px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">P</div>
+        <div>
+          <h1>P-Art &amp; Print</h1>
+          <p>In ấn tài liệu • Vẽ mỹ thuật &amp; kỹ thuật</p>
+        </div>
+      </div>
+      <div class="nav-btns">
+        <button id="btn-view-customer" class="btn-primary" onclick="switchView('customer')">Khách hàng</button>
+        <button id="btn-view-admin" class="btn-outline" onclick="openAdminModal()">Quản trị</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- CUSTOMER VIEW -->
+    <section id="customer-view">
+      <div class="hero">
+        <span class="hero-badge">CHƯƠNG TRÌNH THÀNH VIÊN THÂN THIẾT</span>
+        <h2>Tích điểm mỗi lần in &amp; vẽ, nhận quà đặc quyền</h2>
+        <p>
+          Mỗi <strong>10.000đ</strong> thanh toán tại P-Art &amp; Print tương ứng <strong>1 điểm</strong>.
+          Đủ <strong>20 điểm</strong> đổi ngay 1 phần quà đặc quyền từ tiệm!
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <!-- Lookup -->
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Tra cứu thẻ tích điểm</h3>
+          <p class="card-desc">Nhập số điện thoại bạn đã đăng ký để xem điểm hiện tại.</p>
+          <form onsubmit="handleLookup(event)">
+            <div class="form-group">
+              <label for="lookup-phone">Số điện thoại</label>
+              <input id="lookup-phone" type="tel" required placeholder="VD: 0901234567" />
+            </div>
+            <button type="submit" class="btn-primary btn-full">Xem thẻ của tôi</button>
+          </form>
+        </div>
+
+        <!-- Register -->
+        <div class="card" style="margin-bottom: 0;">
+          <h3>Đăng ký thẻ mới</h3>
+          <p class="card-desc">Điền thông tin để tạo thẻ tích điểm điện tử miễn phí.</p>
+          <form onsubmit="handleRegister(event)">
+            <div class="form-group">
+              <label for="reg-name">Họ và tên *</label>
+              <input id="reg-name" type="text" required placeholder="VD: Nguyễn Minh Anh" />
+            </div>
+            <div class="form-group">
+              <label for="reg-phone">Số điện thoại *</label>
+              <input id="reg-phone" type="tel" required placeholder="VD: 0901234567" />
+            </div>
+            <div class="form-group">
+              <label for="reg-note">Trường / Lớp / Ghi chú (không bắt buộc)</label>
+              <input id="reg-note" type="text" placeholder="VD: SV Kiến trúc K22" />
+            </div>
+            <button type="submit" class="btn-accent btn-full">Tạo thẻ tích điểm</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Digital Card -->
+      <div id="digital-card-container" class="card hidden" style="margin-top: 24px;">
+        <div class="card-top">
+          <div>
+            <div class="card-eyebrow">Thẻ thành viên P-Art &amp; Print</div>
+            <h3 id="card-name" style="font-size: 24px; margin-top: 2px;">---</h3>
+            <p id="card-phone" style="color: var(--muted); font-size: 14px;">---</p>
+            <p id="card-note" style="color: #94A3B8; font-size: 12px;"></p>
+          </div>
+          <div style="text-align: right;">
+            <div class="points-display"><b id="card-points">0</b> <span>/ 20 điểm</span></div>
+            <p id="card-gifts" style="font-size: 12px; color: var(--muted);">Đã đổi: 0 phần quà</p>
+          </div>
+        </div>
+
+        <div id="card-status-banner" class="status-banner">
+          Còn thiếu 20 điểm nữa để nhận quà đặc quyền!
+        </div>
+
+        <div id="stamps-grid" class="stamps-grid"></div>
+      </div>
+    </section>
+
+    <!-- ADMIN VIEW -->
+    <section id="admin-view" class="hidden">
+      <div class="admin-header">
+        <div>
+          <h2 style="font-family: Georgia, serif; font-size: 24px;">Bảng quản trị P-Art &amp; Print</h2>
+          <p style="font-size: 13px; color: var(--muted);">Quản lý khách hàng, tích điểm (10k = 1 điểm), đổi quà và lịch sử truy cập.</p>
+        </div>
+        <button class="btn-outline" onclick="logoutAdmin()">Đăng xuất</button>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Tổng khách hàng</div>
+          <div id="stat-customers" class="stat-value">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Tổng điểm hiện có</div>
+          <div id="stat-points" class="stat-value" style="color: var(--terracotta);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Quà đã đổi</div>
+          <div id="stat-gifts" class="stat-value" style="color: var(--gold);">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Lượt truy cập</div>
+          <div id="stat-logs" class="stat-value">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-toolbar">
+          <h3>Danh sách khách hàng</h3>
+          <input id="admin-search" type="text" placeholder="Tìm theo tên hoặc SĐT..." style="max-width: 260px;" oninput="renderAdminDashboard()" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Khách hàng</th>
+                <th>Ghi chú</th>
+                <th class="text-center">Điểm</th>
+                <th class="text-center">Quà đã đổi</th>
+                <th class="text-right">Thao tác (10k = 1đ)</th>
+              </tr>
+            </thead>
+            <tbody id="admin-customers-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="table-toolbar">
+          <h3>Lịch sử truy cập &amp; giao dịch</h3>
+          <button class="btn-danger" onclick="clearLogs()">Xóa lịch sử</button>
+        </div>
+        <div class="table-wrap" style="max-height: 360px; overflow-y: auto;">
+          <table>
+            <thead>
+              <tr>
+                <th>Thời gian</th>
+                <th>Hành động</th>
+                <th>Khách hàng / SĐT</th>
+                <th>Chi tiết</th>
+              </tr>
+            </thead>
+            <tbody id="admin-logs-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> P-Art &amp; Print — In ấn &amp; Làm bài vẽ. Mỗi 10.000đ = 1 điểm • 20 điểm đổi quà đặc quyền.
+  </footer>
+
+  <!-- Admin Login Modal -->
+  <div id="admin-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="font-family: Georgia, serif; font-size: 20px; margin-bottom: 4px;">Đăng nhập chủ tiệm</h3>
+      <p style="font-size: 13px; color: var(--muted); margin-bottom: 14px;">Nhập mật khẩu quản trị để xem dữ liệu khách hàng.</p>
+      <form onsubmit="handleAdminLogin(event)">
+        <input id="admin-password-input" type="password" required placeholder="Nhập mật khẩu..." />
+        <p id="admin-login-error" class="error-text hidden">Mật khẩu không đúng. Vui lòng thử lại.</p>
+        <div class="modal-actions">
+          <button type="button" class="btn-outline" style="flex: 1;" onclick="closeAdminModal()">Hủy</button>
+          <button type="submit" class="btn-primary" style="flex: 1;">Đăng nhập</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    var ADMIN_PASSWORD = '30092001';
+    var STORAGE_CUSTOMERS = 'part_print_customers_v1';
+    var STORAGE_LOGS = 'part_print_logs_v1';
+    var isAdminLoggedIn = false;
+    var toastTimer = null;
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function getCustomers() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_CUSTOMERS)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveCustomers(list) {
+      localStorage.setItem(STORAGE_CUSTOMERS, JSON.stringify(list));
+    }
+
+    function getLogs() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_LOGS)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveLogs(logs) {
+      localStorage.setItem(STORAGE_LOGS, JSON.stringify(logs));
+    }
+
+    function addLog(action, customerLabel, details) {
+      var logs = getLogs();
+      logs.unshift({
+        time: new Date().toLocaleString('vi-VN'),
+        action: action,
+        customerLabel: customerLabel,
+        details: details
+      });
+      saveLogs(logs.slice(0, 500));
+    }
+
+    function normalizePhone(phone) {
+      return String(phone || '').replace(/\s+/g, '').replace(/[^0-9+]/g, '');
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, function(s) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[s];
+      });
+    }
+
+    function showToast(msg, isError) {
+      var toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.className = isError ? 'toast error' : 'toast';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function() {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    function switchView(view) {
+      var cView = document.getElementById('customer-view');
+      var aView = document.getElementById('admin-view');
+      var btnC = document.getElementById('btn-view-customer');
+      var btnA = document.getElementById('btn-view-admin');
+
+      if (view === 'admin') {
+        cView.classList.add('hidden');
+        aView.classList.remove('hidden');
+        btnA.className = 'btn-primary';
+        btnC.className = 'btn-outline';
+        renderAdminDashboard();
+      } else {
+        aView.classList.add('hidden');
+        cView.classList.remove('hidden');
+        btnC.className = 'btn-primary';
+        btnA.className = 'btn-outline';
+      }
+    }
+
+    function openAdminModal() {
+      if (isAdminLoggedIn) {
+        switchView('admin');
+        return;
